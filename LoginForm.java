@@ -50,12 +50,12 @@ public class LoginForm extends JFrame {
         btnLogin.setBounds(160, 190, 100, 30);
         contentPane.add(btnLogin);
 
+        // LOGIN button action → Verify credentials
         btnLogin.addActionListener(e -> {
             String username = txtUsername.getText();
             String password = new String(txtPassword.getPassword());
 
-            // Fetch values stored during signup and verify credentials
-            if (DBConnection.checkLogin(username, password)) {
+            if(DBConnection.checkLogin(username, password)) {
                 JOptionPane.showMessageDialog(this, "Login Successful!");
             } else {
                 JOptionPane.showMessageDialog(this, "Invalid Username or Password");
